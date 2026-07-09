@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instant Quote — Lawn & Landscaping</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+<style>
+/* =====================================================
+   SOD & SOIL — deep green, warm earth, cream.
+   Client-facing: friendly, trustworthy, zero clutter.
+   ===================================================== */
+:root {
+  --grass: #2F5D3A;
+  --grass-dark: #22452B;
+  --soil: #6B4A2F;
+  --cream: #FAF6EE;
+  --card: #FFFFFF;
+  --line: #E5DECF;
+  --ink: #26302A;
+  --ink-soft: #75816F;
+  --sun: #E9B44C;
+  --radius: 16px;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body { background: var(--cream); color: var(--ink); min-height: 100vh; }
+button { font-family: inherit; cursor: pointer; border: none; }
+
+/* ---------- Hero ---------- */
+.hero {
+  background: linear-gradient(160deg, var(--grass) 0%, var(--grass-dark) 100%);
+  color: #fff; padding: 34px 20px 58px; text-align: center;
+  clip-path: ellipse(140% 100% at 50% 0%);
+}
+.hero .badge {
+  display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .14em;
+  text-transform: uppercase; background: rgba(255,255,255,.16);
+  padding: 5px 14px; border-radius: 999px; margin-bottom: 12px;
+}
+.hero h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.15; }
+.hero p { margin-top: 8px; opacity: .85; font-size: .95rem; }
+
+.wrap { max-width: 520px; margin: -30px auto 0; padding: 0 16px 40px; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--card); border-radius: var(--radius); padding: 20px;
+  box-shadow: 0 6px 24px rgba(38, 48, 42, .09); margin-bottom: 14px;
+}
+.card h2 {
+  font-size: .78rem; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--ink-soft); margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+}
+.card h2 .step {
+  width: 22px; height: 22px; border-radius: 50%; background: var(--grass); color: #fff;
+  display: grid; place-items: center; font-size: .72rem;
+}
+
+/* ---------- Services ---------- */
+.service { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid var(--line); }
+.service:last-child { border-bottom: none; }
+.service input { display: none; }
+.service .box {
+  width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--line);
+  display: grid; place-items: center; color: #fff; font-size: 14px; flex-shrink: 0;
+  transition: all .15s ease;
+}
+.service input:checked + .box { background: var(--grass); border-color: var(--grass); }
+.service input:checked + .box::after { content: "✓"; }
+.service label { display: flex; align-items: center; gap: 12px; flex: 1; cursor: pointer; }
+.service .name { flex: 1; font-weight: 600; font-size: .95rem; }
+.service .name small { display: block; font-weight: 400; color: var(--ink-soft); font-size: .78rem; }
+.service .price { font-weight: 700; color: var(--soil); font-size: .9rem; white-space: nowrap; }
+
+/* ---------- Lawn size ---------- */
+.size-row { display: flex; align-items: center; gap: 14px; }
+.size-row input[type=range] { flex: 1; accent-color: var(--grass); }
+.size-val { font-weight: 800; font-size: 1.05rem; min-width: 92px; text-align: right; color: var(--grass-dark); }
+.size-hint { display: flex; justify-content: space-between; font-size: .72rem; color: var(--ink-soft); margin-top: 6px; }
+
+/* ---------- Frequency ---------- */
+.freq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.freq button {
+  background: var(--cream); border: 2px solid var(--line); border-radius: 12px;
+  padding: 12px 8px; font-weight: 700; font-size: .85rem; color: var(--ink);
+  transition: all .15s ease;
+}
+.freq button small { display: block; font-weight: 600; font-size: .7rem; color: var(--grass); margin-top: 2px; }
+.freq button.active { border-color: var(--grass); background: #EAF3EC; }
+
+/* ---------- Quote panel ---------- */
+.quote {
+  background: var(--grass-dark); color: #fff; border-radius: var(--radius);
+  padding: 22px 20px; margin-bottom: 14px; position: sticky; bottom: 12px;
+  box-shadow: 0 10px 30px rgba(34, 69, 43, .4);
+}
+.quote-rows { font-size: .85rem; opacity: .9; margin-bottom: 10px; }
+.quote-rows div { display: flex; justify-content: space-between; padding: 3px 0; }
+.quote-total { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.25); padding-top: 12px; }
+.quote-total .label { font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; opacity: .8; }
+.quote-total .amount { font-size: 2rem; font-weight: 800; }
+.quote-total .per { font-size: .85rem; opacity: .75; font-weight: 600; }
+.quote .empty { text-align: center; opacity: .75; font-size: .9rem; padding: 6px 0; }
+
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; margin-top: 14px; padding: 15px; border-radius: 999px;
+  background: var(--sun); color: var(--grass-dark); font-weight: 800; font-size: 1rem;
+  transition: transform .15s ease; text-decoration: none;
+}
+.cta:hover { transform: translateY(-2px); }
+.cta:active { transform: scale(.97); }
+
+.note { text-align: center; font-size: .74rem; color: var(--ink-soft); padding: 0 10px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <span class="badge">🌱 Free instant quote</span>
+  <h1>Your lawn, sorted.</h1>
+  <p>Pick your services, get your price in seconds. No calls, no waiting.</p>
+</header>
+
+<div class="wrap">
+
+  <!-- Step 1: services -->
+  <section class="card">
+    <h2><span class="step">1</span> Choose your services</h2>
+    <div id="services"></div>
+  </section>
+
+  <!-- Step 2: lawn size -->
+  <section class="card">
+    <h2><span class="step">2</span> Lawn size</h2>
+    <div class="size-row">
+      <input type="range" id="size" min="50" max="2000" step="25" value="300">
+      <div class="size-val"><span id="size-num">300</span> m²</div>
+    </div>
+    <div class="size-hint"><span>Townhouse ~100</span><span>Average ~300</span><span>Large ~800+</span></div>
+  </section>
+
+  <!-- Step 3: frequency -->
+  <section class="card">
+    <h2><span class="step">3</span> How often?</h2>
+    <div class="freq" id="freq"></div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote" id="quote">
+    <div class="empty" id="quote-empty">Select at least one service to see your price 👆</div>
+    <div id="quote-body" style="display:none">
+      <div class="quote-rows" id="quote-rows"></div>
+      <div class="quote-total">
+        <span class="label">Your price</span>
+        <span><span class="amount" id="total">–</span> <span class="per" id="per"></span></span>
+      </div>
+      <a class="cta" id="cta" target="_blank" rel="noopener">💬 Book via WhatsApp</a>
+    </div>
+  </div>
+
+  <p class="note">Prices are estimates for standard conditions; final quote confirmed on site. Discounts already applied for recurring visits.</p>
+</div>
+
+<script>
+"use strict";
+
+/* =====================================================
+   BUSINESS CONFIG — EDIT EVERYTHING HERE.
+   Change prices, services, currency, and your WhatsApp
+   number without touching any other code.
+   ===================================================== */
+const CONFIG = {
+  currency: "$",            // symbol shown to clients
+  whatsapp: "15551234567",  // your number, digits only, with country code (e.g. Canada: 1..., UAE: 971...)
+
+  /* Each service:
+     - base: flat charge per visit
+     - perM2: extra charge per square metre of lawn (0 = size doesn't matter)
+     - desc: short line shown under the name */
+  services: [
+    { id: "mow",    name: "Lawn mowing",       desc: "Cut, trim & clippings cleared", base: 30, perM2: 0.08 },
+    { id: "edge",   name: "Edging & trimming", desc: "Crisp borders along paths & beds", base: 20, perM2: 0.03 },
+    { id: "hedge",  name: "Hedge trimming",    desc: "Shaping up to 2m height",       base: 45, perM2: 0 },
+    { id: "weed",   name: "Weeding & beds",    desc: "Garden beds tidied by hand",    base: 35, perM2: 0.02 },
+    { id: "leaf",   name: "Leaf cleanup",      desc: "Raked, bagged & removed",       base: 40, perM2: 0.05 },
+    { id: "fert",   name: "Fertilising",       desc: "Seasonal feed & treatment",     base: 25, perM2: 0.06 }
+  ],
+
+  /* Recurring-visit discounts (client sees price per visit) */
+  frequencies: [
+    { id: "once",   label: "One-time",  sub: "no discount",  discount: 0 },
+    { id: "monthly",label: "Monthly",   sub: "save 5%",      discount: 0.05 },
+    { id: "biweek", label: "Bi-weekly", sub: "save 10%",     discount: 0.10 },
+    { id: "weekly", label: "Weekly",    sub: "save 15%",     discount: 0.15 }
+  ],
+
+  minimumJob: 40   // never quote below this per visit
+};
+
+/* =====================================================
+   APP (no need to edit below)
+   ===================================================== */
+const $ = (s) => document.querySelector(s);
+const state = { selected: new Set(), size: 300, freq: CONFIG.frequencies[0] };
+
+/* Build service checklist */
+const svcBox = $("#services");
+CONFIG.services.forEach((s) => {
+  const row = document.createElement("div");
+  row.className = "service";
+  row.innerHTML = `
+    <label>
+      <input type="checkbox" data-id="${s.id}">
+      <span class="box"></span>
+      <span class="name">${s.name}<small>${s.desc}</small></span>
+      <span class="price">from ${CONFIG.currency}${s.base}</span>
+    </label>`;
+  row.querySelector("input").addEventListener("change", (e) => {
+    e.target.checked ? state.selected.add(s.id) : state.selected.delete(s.id);
+    render();
+  });
+  svcBox.appendChild(row);
+});
+
+/* Build frequency buttons */
+const freqBox = $("#freq");
+CONFIG.frequencies.forEach((f, i) => {
+  const btn = document.createElement("button");
+  btn.innerHTML = `${f.label}<small>${f.sub}</small>`;
+  btn.classList.toggle("active", i === 0);
+  btn.addEventListener("click", () => {
+    state.freq = f;
+    freqBox.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    render();
+  });
+  freqBox.appendChild(btn);
+});
+
+/* Lawn size slider */
+$("#size").addEventListener("input", (e) => {
+  state.size = Number(e.target.value);
+  $("#size-num").textContent = state.size;
+  render();
+});
+
+/* ---------- Pricing ---------- */
+function priceFor(service) {
+  return service.base + service.perM2 * state.size;
+}
+
+function calc() {
+  const lines = [];
+  let subtotal = 0;
+  for (const s of CONFIG.services) {
+    if (!state.selected.has(s.id)) continue;
+    const p = priceFor(s);
+    lines.push({ name: s.name, price: p });
+    subtotal += p;
+  }
+  const discount = subtotal * state.freq.discount;
+  let total = subtotal - discount;
+  if (lines.length && total < CONFIG.minimumJob) total = CONFIG.minimumJob;
+  return { lines, subtotal, discount, total };
+}
+
+function money(n) { return CONFIG.currency + n.toFixed(0); }
+
+/* ---------- Render ---------- */
+function render() {
+  const { lines, discount, total } = calc();
+  const has = lines.length > 0;
+  $("#quote-empty").style.display = has ? "none" : "";
+  $("#quote-body").style.display = has ? "" : "none";
+  if (!has) return;
+
+  const rows = lines.map((l) => `<div><span>${l.name}</span><span>${money(l.price)}</span></div>`);
+  if (discount > 0) rows.push(`<div><span>${state.freq.label} discount</span><span>−${money(discount)}</span></div>`);
+  $("#quote-rows").innerHTML = rows.join("");
+  $("#total").textContent = money(total);
+  $("#per").textContent = state.freq.id === "once" ? "" : "/ visit";
+
+  /* Prefilled WhatsApp message = the client's quote request, ready to send */
+  const msg = [
+    "Hi! I'd like to book lawn care 🌱",
+    "",
+    ...lines.map((l) => `• ${l.name}`),
+    `Lawn size: ~${state.size} m²`,
+    `Frequency: ${state.freq.label}`,
+    `Quoted price: ${money(total)}${state.freq.id === "once" ? "" : " per visit"}`
+  ].join("\n");
+  $("#cta").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+}
+
+render();
+</script>
+</body>
+</html>
